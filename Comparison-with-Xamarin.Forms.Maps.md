@@ -37,7 +37,7 @@ You can delete a polyline as follows.
 map.Polylines.Remove(polyline);
 ```
 
-In polyline or polygon, if you set ``IsClickable`` to ``true`` then you subscribe ``Clicked`` events. 
+In polyline or polygon, if you set ``IsClickable`` to ``true`` then you can subscribe ``Clicked`` events. 
 
 Circle have not ``IsClickable`` property and ``Clicked`` events. Because Android native Google Maps API does not support circle clicking.  
 
