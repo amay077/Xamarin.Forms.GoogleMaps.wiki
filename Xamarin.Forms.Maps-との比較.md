@@ -1,6 +1,3 @@
-Xamarin.Forms.Maps との比較
----
-
 Xamarin.Forms.Maps と比較して、追加された機能等について解説します。特に記載がない限り、Android / iOS のみの対応です。
 
 ## 追加された機能
