@@ -7,4 +7,4 @@ Xamarin.Forms.GoogleMaps DOCUMENTS INDEX
 
 # ENGLISH
 
-* N/A
+* [Comparison with Xamarin.Forms.Maps](Comparison-with-Xamarin.Forms.Maps)
