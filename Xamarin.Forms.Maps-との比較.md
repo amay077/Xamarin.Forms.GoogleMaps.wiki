@@ -6,7 +6,7 @@ Xamarin.Forms.Maps と比較して、追加された機能等について解説�
 
 共通のインターフェースで、ポリライン・ポリゴン・円を追加できます。
 
-![Polyline, Polygon, Circle supports](screenshot02.png)
+![Polyline, Polygon, Circle supports](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/master/screenshot02.png)
 
 例えば、ポリラインの追加は以下のように行います。
 
