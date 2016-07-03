@@ -6,7 +6,7 @@ Xamarin.Forms.Maps と比較して、追加された機能等について解説�
 
 共通のインターフェースで、ポリライン・ポリゴン・円を追加できます。
 
-![Polyline, Polygon, Circle supports](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/master/screenshot02.png)
+![Polyline, Polygon, Circle supports](image001.png)
 
 例えば、ポリラインの追加は以下のように行います。
 
@@ -71,6 +71,8 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
 ### カスタムタイルのサポート(v1.3.0より)
 
 ``Map.TileLayers`` に ``TileLayer`` オブジェクトを追加すると、Googleマップ以外の背景地図を表示できます。
+
+![Custom tile supports](image002.png)
 
 例えば、[地理院地図](http://maps.gsi.go.jp/development/ichiran.html) の背景地図を使用するには、以下のようにします。
 

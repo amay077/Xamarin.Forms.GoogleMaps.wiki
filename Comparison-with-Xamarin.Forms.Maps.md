@@ -6,7 +6,7 @@ Explain about comparison with Xamarin.Form.Maps. Unless otherwise noted, these a
 
 Can drawing Polyline, Polygon and Circle by common API.
 
-![Polyline, Polygon, Circle supports](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/master/screenshot02.png)
+![Polyline, Polygon, Circle supports](image001.png)
 
 For example, you can add a polyline as follows. 
 
@@ -72,6 +72,8 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
 ### Custom tile support(v1.3.0-)
 
 Add ``TileLayer`` object to ``Map.TileLayers``, you can display original map tiles. 
+
+![Custom tile supports](image002.png)
 
 For example, you can display the [GSI Maps](http://maps.gsi.go.jp/development/ichiran.html) as follows. 
 
