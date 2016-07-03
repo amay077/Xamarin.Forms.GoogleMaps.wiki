@@ -1,5 +1,22 @@
 Explain about comparison with Xamarin.Form.Maps. Unless otherwise noted, these are supported for Android and iOS onkly.
 
+## INDEX
+
+* Adds
+    * [Polyline, Polygon, Circle supports(v1.1.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#polyline-polygon-circle-supportsv110-)
+    * [Select or unselect pin to programmatically(v1.0.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#select-or-unselect-pin-to-programmaticallyv100-)
+    * [Pin selection event(v1.2.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#pin-selection-eventv120-)
+    * [Custom tile support(v1.3.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#custom-tile-supportv130-)
+
+* Changes
+    * [Add ``bool animation`` parameter to ``Map.MoveToRegion`` method(from v1.1.0)（Support Android / iOS / UWP）](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#add-bool-animation-parameter-to-mapmovetoregion-methodfrom-v110support-android--ios--uwp)
+
+* Deletions
+    * None
+
+----
+
+
 ## Added Features
 
 ### Polyline, Polygon, Circle supports(v1.1.0-)

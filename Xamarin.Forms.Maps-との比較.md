@@ -1,5 +1,21 @@
 Xamarin.Forms.Maps と比較して、追加された機能等について解説します。特に記載がない限り、Android / iOS のみの対応です。
 
+## 目次
+
+* 追加機能
+    * [Polyline, Polygon, Circle のサポート(v1.1.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#polyline-polygon-circle-%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v110%E3%82%88%E3%82%8A)
+    * [Pin の選択状態をプログラムから設定／取得(v1.0.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E7%8A%B6%E6%85%8B%E3%82%92%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%8B%E3%82%89%E8%A8%AD%E5%AE%9A%E5%8F%96%E5%BE%97v100%E3%82%88%E3%82%8A)
+    * [Pin の選択イベント(v1.2.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88v120%E3%82%88%E3%82%8A)
+    * [カスタムタイルのサポート(v1.3.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v130%E3%82%88%E3%82%8A)
+
+* 変更機能
+    * [``Map.MoveToRegion`` の引数に ``bool animate`` を追加(v1.1.0より)（Android / iOS / UWP 対応）](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#mapmovetoregion-%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%AB-bool-animate-%E3%82%92%E8%BF%BD%E5%8A%A0v110%E3%82%88%E3%82%8Aandroid--ios--uwp-%E5%AF%BE%E5%BF%9C)
+
+* 削除機能
+    * なし
+
+----
+
 ## 追加された機能
 
 ### Polyline, Polygon, Circle のサポート(v1.1.0より)
