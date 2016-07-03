@@ -54,6 +54,37 @@ map.Polylines.Remove(polyline);
 
 詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``PinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/PinsPage.xaml.cs) を参考にしてください。
 
+### Pin の選択イベント(v1.2.0より)
+
+ピンが選択された時に、 ``Map.SelectedPinChanged`` が発生するようになりました。
+
+地図上のピンのタップまたは ``Map.SelectedPin`` への設定でこのイベントが発生します。
+選択が解除された場合は ``SelectedPinChangedEventArgs.SelectedPin`` が ``null`` になります。
+
+```
+map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
+{
+    labelStatus.Text = $"SelectedPin changed - {e?.SelectedPin?.Label ?? "nothing"}";
+}
+```
+
+### カスタムタイルのサポート(v1.3.0より)
+
+``Map.TileLayers`` に ``TileLayer`` オブジェクトを追加すると、Googleマップ以外の背景地図を表示できます。
+
+例えば、[地理院地図](http://maps.gsi.go.jp/development/ichiran.html) の背景地図を使用するには、以下のようにします。
+
+```
+var tileLayer = TileLayer.FromTileUri((int x, int y, int zoom) => 
+    new Uri($"https://cyberjapandata.gsi.go.jp/xyz/std/{zoom}/{x}/{y}.png")
+);
+map.TileLayers.Add(tileLayer);
+```
+
+地図タイルのURLではなく、画像そのものを返したい場合は ``TileLayer.FromSyncImage`` または ``TileLayer.FromAsyncImage`` を使用します。
+
+詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/TilesPage.xaml.cs) を参考にしてください。
+
 ## 変更された機能
 
 ### ``Map.MoveToRegion`` の引数に ``bool animate`` を追加(v1.1.0より)（Android / iOS / UWP 対応）

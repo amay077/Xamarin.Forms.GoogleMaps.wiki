@@ -2,7 +2,7 @@ Explain about comparison with Xamarin.Form.Maps. Unless otherwise noted, these a
 
 ## Added Features
 
-### Polyline, Polygon, Circle supports(from v1.1.0)
+### Polyline, Polygon, Circle supports(v1.1.0-)
 
 Can drawing Polyline, Polygon and Circle by common API.
 
@@ -48,12 +48,43 @@ For more information, refer to [``ShapesPage.xaml.cs``](https://github.com/amay0
 
 * In v1.1.0, ``Pin``, ``Polyline``, ``Polygon`` and ``Circle``'s each properties does not support binding. 
 
-### Select or unselect pin to programmatically(from v1.0.0)
+### Select or unselect pin to programmatically(v1.0.0-)
 
 You can set pin to ``Map.SelectedPin``, then show info-window and pin marks "selected".
 Set ``null`` to ``Map.SelectedPin``, then close info-window and pin marks "unselected".
 
 For more information, refer to [``PinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/v1.1.0/XFGoogleMapSample/XFGoogleMapSample/PinsPage.xaml.cs) in SampleApp - [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample).
+
+### Pin selection event(v1.2.0-)
+
+Raise ``Map.SelectedPinChanged`` event when pin selected. 
+
+This event occur when tap pin yourself or set ``Map.SelectedPin`` property. 
+If unselected, ``SelectedPinChangedEventArgs.SelectedPin`` to be ``null``.
+
+```
+map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
+{
+    labelStatus.Text = $"SelectedPin changed - {e?.SelectedPin?.Label ?? "nothing"}";
+}
+```
+
+### Custom tile support(v1.3.0-)
+
+Add ``TileLayer`` object to ``Map.TileLayers``, you can display original map tiles. 
+
+For example, you can display the [GSI Maps](http://maps.gsi.go.jp/development/ichiran.html) as follows. 
+
+```
+var tileLayer = TileLayer.FromTileUri((int x, int y, int zoom) => 
+    new Uri($"https://cyberjapandata.gsi.go.jp/xyz/std/{zoom}/{x}/{y}.png")
+);
+map.TileLayers.Add(tileLayer);
+```
+
+If you want return image directory, you can use ``TileLayer.FromSyncImage`` または ``TileLayer.FromAsyncImage`` . 
+
+For more information, refer to [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/v1.1.0/XFGoogleMapSample/XFGoogleMapSample/TilesPage.xaml.cs) in SampleApp - [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample).
 
 
 ## Changed Features
@@ -64,4 +95,4 @@ Set ``animate`` parameter to ``true``, then animation when map panning. set to `
 
 ## Deleted Features
 
-* None（from v1.1.0）
+* (-v1.3.0）
