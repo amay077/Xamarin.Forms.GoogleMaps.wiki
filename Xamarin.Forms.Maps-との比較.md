@@ -3,14 +3,14 @@ Xamarin.Forms.Maps と比較して、追加された機能等について解説�
 ## 目次
 
 * 追加機能
-    * [Polyline, Polygon, Circle のサポート(v1.1.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#polyline-polygon-circle-%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v110%E3%82%88%E3%82%8A)
-    * [Pin の選択状態をプログラムから設定／取得(v1.0.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E7%8A%B6%E6%85%8B%E3%82%92%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%8B%E3%82%89%E8%A8%AD%E5%AE%9A%E5%8F%96%E5%BE%97v100%E3%82%88%E3%82%8A)
-    * [Pin の選択イベント(v1.2.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88v120%E3%82%88%E3%82%8A)
-    * [Pin のカスタム画像(v1.4.0より)]
-    * [カスタムタイルのサポート(v1.3.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v130%E3%82%88%E3%82%8A)
+    * [Polyline, Polygon, Circle のサポート(v1.1.0より)](#polyline_polygon_circle)
+    * [Pin の選択状態をプログラムから設定／取得(v1.0.0より)](#selected_pin)
+    * [Pin の選択イベント(v1.2.0より)](#selected_pin_changed)
+    * [Pin のカスタム画像(v1.4.0より)](#custom_markers)
+    * [カスタムタイルのサポート(v1.3.0より)](#custom_tiles)
 
 * 変更機能
-    * [``Map.MoveToRegion`` の引数に ``bool animate`` を追加(v1.1.0より)（Android / iOS / UWP 対応）](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#mapmovetoregion-%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%AB-bool-animate-%E3%82%92%E8%BF%BD%E5%8A%A0v110%E3%82%88%E3%82%8Aandroid--ios--uwp-%E5%AF%BE%E5%BF%9C)
+    * [``Map.MoveToRegion`` の引数に ``bool animate`` を追加(v1.1.0より)（Android / iOS / UWP 対応）](#move_to_region_animate)
 
 * 削除機能
     * なし
@@ -19,6 +19,7 @@ Xamarin.Forms.Maps と比較して、追加された機能等について解説�
 
 ## 追加された機能
 
+<a name="polyline_polygon_circle"></a>
 ### Polyline, Polygon, Circle のサポート(v1.1.0より)
 
 共通のインターフェースで、ポリライン・ポリゴン・円を追加できます。
@@ -64,6 +65,7 @@ map.Polylines.Remove(polyline);
 
 * v1.1.0 では、``Pin``, ``Polyline``, ``Polygon``, ``Circle`` の各プロパティのバインディングはサポートしていません。 
 
+<a name="selected_pin"></a>
 ### Pin の選択状態をプログラムから設定／取得(v1.0.0より)
 
 ``Map.SelectedPin`` に表示済みの ``Pin`` を設定すると、そのピンを選択状態とし、情報ウィンドウ(InfoWindow)を表示します。
@@ -71,6 +73,7 @@ map.Polylines.Remove(polyline);
 
 詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``PinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/PinsPage.xaml.cs) を参考にしてください。
 
+<a name="selected_pin_changed"></a>
 ### Pin の選択イベント(v1.2.0より)
 
 ピンが選択された時に、 ``Map.SelectedPinChanged`` が発生するようになりました。
@@ -85,9 +88,12 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
 }
 ```
 
+<a name="custom_markers"></a>
 ### [Pin のカスタム画像(v1.4.0より)]
 
 マーカーの画像をカスタマイズする事ができるようになりました。
+
+![Supports custom markers](image003.png)
 
 プラットフォーム固有の画像リソースを、マーカー画像として使用するには、以下のようにします。
 
@@ -101,6 +107,11 @@ pin.Icon = BitmapDescriptorFactory.FromBundle("image01.png");
 
 詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/CustomPinsPage.xaml.cs) を参考にしてください。
 
+#### 注意事項
+
+同じサイズの画像でも iOS の方が大きく描画されるようです。これについての意見は [issue #40](https://github.com/amay077/Xamarin.Forms.GoogleMaps/issues/40) で受け付けています。
+
+<a name="custom_tiles"></a>
 ### カスタムタイルのサポート(v1.3.0より)
 
 ``Map.TileLayers`` に ``TileLayer`` オブジェクトを追加すると、Googleマップ以外の背景地図を表示できます。
@@ -122,6 +133,7 @@ map.TileLayers.Add(tileLayer);
 
 ## 変更された機能
 
+<a name="move_to_region_animate"></a>
 ### ``Map.MoveToRegion`` の引数に ``bool animate`` を追加(v1.1.0より)（Android / iOS / UWP 対応）
 
 ``animate`` を ``true`` に設定すると、移動時にアニメーションします。 ``false`` を設定するとアニメーションせずに即座に移動します。この引数は省略可能であり、省略時は ``true`` になります。
