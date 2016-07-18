@@ -3,13 +3,14 @@ Explain about comparison with Xamarin.Form.Maps. Unless otherwise noted, these a
 ## INDEX
 
 * Adds
-    * [Polyline, Polygon, Circle supports(v1.1.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#polyline-polygon-circle-supportsv110-)
-    * [Select or unselect pin to programmatically(v1.0.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#select-or-unselect-pin-to-programmaticallyv100-)
-    * [Pin selection event(v1.2.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#pin-selection-eventv120-)
-    * [Custom tile support(v1.3.0-)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#custom-tile-supportv130-)
+    * [Polyline, Polygon, Circle supports(v1.1.0-)](#polyline_polygon_circle)
+    * [Select or unselect pin to programmatically(v1.0.0-)](#selected_pin)
+    * [Pin selection event(v1.2.0-)](#selected_pin_changed)
+    * [Custom marker support(v1.4.0-)](#custom_markers)
+    * [Custom tile support(v1.3.0-)](#custom_tiles)
 
 * Changes
-    * [Add ``bool animation`` parameter to ``Map.MoveToRegion`` method(from v1.1.0)（Support Android / iOS / UWP）](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Comparison-with-Xamarin.Forms.Maps#add-bool-animation-parameter-to-mapmovetoregion-methodfrom-v110support-android--ios--uwp)
+    * [Add ``bool animation`` parameter to ``Map.MoveToRegion`` method(from v1.1.0)（Support Android / iOS / UWP）](#move_to_region_animate)
 
 * Deletions
     * None
@@ -19,6 +20,7 @@ Explain about comparison with Xamarin.Form.Maps. Unless otherwise noted, these a
 
 ## Added Features
 
+<a name="polyline_polygon_circle"></a>
 ### Polyline, Polygon, Circle supports(v1.1.0-)
 
 Can drawing Polyline, Polygon and Circle by common API.
@@ -65,6 +67,7 @@ For more information, refer to [``ShapesPage.xaml.cs``](https://github.com/amay0
 
 * In v1.1.0, ``Pin``, ``Polyline``, ``Polygon`` and ``Circle``'s each properties does not support binding. 
 
+<a name="selected_pin"></a>
 ### Select or unselect pin to programmatically(v1.0.0-)
 
 You can set pin to ``Map.SelectedPin``, then show info-window and pin marks "selected".
@@ -72,6 +75,7 @@ Set ``null`` to ``Map.SelectedPin``, then close info-window and pin marks "unsel
 
 For more information, refer to [``PinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/v1.1.0/XFGoogleMapSample/XFGoogleMapSample/PinsPage.xaml.cs) in SampleApp - [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample).
 
+<a name="selected_pin_changed"></a>
 ### Pin selection event(v1.2.0-)
 
 Raise ``Map.SelectedPinChanged`` event when pin selected. 
@@ -86,6 +90,30 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
 }
 ```
 
+<a name="custom_markers"></a>
+### Custom marker support(v1.4.0-)
+
+You can customize marker icon.
+
+![Supports custom markers](image003.png)
+
+For example, you can use platform bundle images as marker, as follows. 
+
+```csharp
+pin.Icon = BitmapDescriptorFactory.FromBundle("image01.png");
+```
+
+You should prepare ``image01.png`` in Android-"Android Asset" or iOS-"BundleResource".
+
+In others, you can use ``BitmapDescriptorFactory.FromStream`` and ``BitmapDescriptorFactory.DefaultMarker``.
+
+For more information, refer to [``CustomPinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/v1.1.0/XFGoogleMapSample/XFGoogleMapSample/CustomPinsPage.xaml.cs) in SampleApp - [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample).
+
+#### Notice
+
+Custom pin icon in iOS bigger than Android. If you have any comments, please post here - [issue #40](https://github.com/amay077/Xamarin.Forms.GoogleMaps/issues/40) .
+
+<a name="custom_tiles"></a>
 ### Custom tile support(v1.3.0-)
 
 Add ``TileLayer`` object to ``Map.TileLayers``, you can display original map tiles. 
@@ -101,13 +129,14 @@ var tileLayer = TileLayer.FromTileUri((int x, int y, int zoom) =>
 map.TileLayers.Add(tileLayer);
 ```
 
-If you want return image directory, you can use ``TileLayer.FromSyncImage`` または ``TileLayer.FromAsyncImage`` . 
+If you want return image directory, you can use ``TileLayer.FromSyncImage`` or ``TileLayer.FromAsyncImage`` . 
 
 For more information, refer to [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/blob/v1.1.0/XFGoogleMapSample/XFGoogleMapSample/TilesPage.xaml.cs) in SampleApp - [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample).
 
 
 ## Changed Features
 
+<a name="move_to_region_animate"></a>
 ### Add ``bool animation`` parameter to ``Map.MoveToRegion`` method(from v1.1.0)（Support Android / iOS / UWP）
 
 Set ``animate`` parameter to ``true``, then animation when map panning. set to ``false``, then panning directly. This is optional parameter, default is ``true``.

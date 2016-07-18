@@ -89,7 +89,7 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
 ```
 
 <a name="custom_markers"></a>
-### [Pin のカスタム画像(v1.4.0より)]
+### Pin のカスタム画像(v1.4.0より)
 
 マーカーの画像をカスタマイズする事ができるようになりました。
 
@@ -105,7 +105,7 @@ pin.Icon = BitmapDescriptorFactory.FromBundle("image01.png");
 
 他には、 Stream をマーカーとして使用する ``BitmapDescriptorFactory.FromStream``、既定のマーカーの色を変更する ``BitmapDescriptorFactory.DefaultMarker`` があります。
 
-詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/CustomPinsPage.xaml.cs) を参考にしてください。
+詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``CustomPinsPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/CustomPinsPage.xaml.cs) を参考にしてください。
 
 #### 注意事項
 
