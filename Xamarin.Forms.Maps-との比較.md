@@ -6,6 +6,7 @@ Xamarin.Forms.Maps と比較して、追加された機能等について解説�
     * [Polyline, Polygon, Circle のサポート(v1.1.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#polyline-polygon-circle-%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v110%E3%82%88%E3%82%8A)
     * [Pin の選択状態をプログラムから設定／取得(v1.0.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E7%8A%B6%E6%85%8B%E3%82%92%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%8B%E3%82%89%E8%A8%AD%E5%AE%9A%E5%8F%96%E5%BE%97v100%E3%82%88%E3%82%8A)
     * [Pin の選択イベント(v1.2.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#pin-%E3%81%AE%E9%81%B8%E6%8A%9E%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88v120%E3%82%88%E3%82%8A)
+    * [Pin のカスタム画像(v1.4.0より)]
     * [カスタムタイルのサポート(v1.3.0より)](https://github.com/amay077/Xamarin.Forms.GoogleMaps/wiki/Xamarin.Forms.Maps-%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88v130%E3%82%88%E3%82%8A)
 
 * 変更機能
@@ -83,6 +84,22 @@ map.SelectedPinChanged += (object sender, SelectedPinChangedEventArgs e) =>
     labelStatus.Text = $"SelectedPin changed - {e?.SelectedPin?.Label ?? "nothing"}";
 }
 ```
+
+### [Pin のカスタム画像(v1.4.0より)]
+
+マーカーの画像をカスタマイズする事ができるようになりました。
+
+プラットフォーム固有の画像リソースを、マーカー画像として使用するには、以下のようにします。
+
+```csharp
+pin.Icon = BitmapDescriptorFactory.FromBundle("image01.png");
+```
+
+``image01.png`` は、 Android には Assets に "Android Asset" として、 iOS には "BundleResource" として用意しておく必要があります。
+
+他には、 Stream をマーカーとして使用する ``BitmapDescriptorFactory.FromStream``、既定のマーカーの色を変更する ``BitmapDescriptorFactory.DefaultMarker`` があります。
+
+詳しくは、サンプルプログラム − [XFGoogleMapSample](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample) の [``TilesPage.xaml.cs``](https://github.com/amay077/Xamarin.Forms.GoogleMaps/tree/master/XFGoogleMapSample/XFGoogleMapSample/CustomPinsPage.xaml.cs) を参考にしてください。
 
 ### カスタムタイルのサポート(v1.3.0より)
 
